@@ -59,12 +59,14 @@ export function StandingsTable({ standings }: { standings: StandingRow[] }) {
                       </span>
                     </td>
                     <td className="px-4 py-3">
-                      <div className="flex items-center gap-2.5 font-bold">
+                      <div className="flex items-center gap-3 font-bold">
                         <TeamCrest
+                          slug={row.slug}
+                          name={row.teamName}
                           shortName={row.shortName}
                           primaryColor={row.primaryColor}
                           secondaryColor={row.secondaryColor}
-                          size={28}
+                          size={30}
                         />
                         <span>{row.teamName}</span>
                       </div>

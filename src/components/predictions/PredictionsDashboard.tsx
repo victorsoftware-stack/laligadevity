@@ -210,10 +210,18 @@ function MatchCard({
 
   return (
     <article
-      className={`card-surface overflow-hidden rounded-2xl p-4 shadow-sm transition sm:p-5 ${
-        match.isFeatured ? "ring-1 ring-[#FF4B44]/40" : ""
+      className={`group card-surface relative overflow-hidden rounded-2xl transition-all duration-200 hover:-translate-y-0.5 ${
+        match.isFeatured ? "ring-1 ring-[#FF4B44]/50" : ""
       }`}
     >
+      {/* Dual-club broadcast accent strip */}
+      <div
+        className="h-1 w-full"
+        style={{
+          background: `linear-gradient(90deg, ${match.homeTeam?.primaryColor ?? "#FF4B44"} 0%, ${match.awayTeam?.primaryColor ?? "#10B981"} 100%)`,
+        }}
+      />
+      <div className="p-4 sm:p-5">
       {/* Top Meta Row */}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-xs">
         <div className="flex flex-wrap items-center gap-2">
@@ -254,10 +262,12 @@ function MatchCard({
           {match.homeTeam && (
             <div className="order-1 sm:order-2">
               <TeamCrest
+                slug={match.homeTeam.slug}
+                name={match.homeTeam.name}
                 shortName={match.homeTeam.shortName}
                 primaryColor={match.homeTeam.primaryColor}
                 secondaryColor={match.homeTeam.secondaryColor}
-                size={40}
+                size={50}
               />
             </div>
           )}
@@ -322,10 +332,12 @@ function MatchCard({
         <div className="flex flex-col items-center text-center sm:flex-row sm:justify-start sm:text-left sm:gap-3">
           {match.awayTeam && (
             <TeamCrest
+              slug={match.awayTeam.slug}
+              name={match.awayTeam.name}
               shortName={match.awayTeam.shortName}
               primaryColor={match.awayTeam.primaryColor}
               secondaryColor={match.awayTeam.secondaryColor}
-              size={40}
+              size={50}
             />
           )}
           <div>
@@ -501,6 +513,7 @@ function MatchCard({
           </div>
         )}
       </div>
+      </div>
     </article>
   );
 }
@@ -542,17 +555,53 @@ export function PredictionsDashboard({
   return (
     <div className="space-y-6">
       {/* Hero Banner */}
-      <section className="card-surface relative overflow-hidden rounded-3xl p-6 shadow-sm sm:p-8">
+      <section className="card-surface relative overflow-hidden rounded-3xl p-6 sm:p-8">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#FF4B44]/15 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-emerald-500/10 blur-3xl"
+        />
         <div className="relative z-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
-          <div className="max-w-2xl space-y-3">
+          <div className="max-w-2xl space-y-3.5">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FF4B44]/12 px-3 py-1 text-xs font-bold text-[#FF4B44]">
               <Trophy className="h-3.5 w-3.5" /> {t.hero.eyebrow}
             </span>
-            <h1 className="text-3xl font-black tracking-tight sm:text-4xl">
+            <h1 className="text-3xl font-black tracking-tight sm:text-4xl lg:text-[2.6rem] lg:leading-[1.1]">
               {t.hero.title}
             </h1>
             <p className="text-sm text-muted sm:text-base">{t.hero.subtitle}</p>
-            <div className="flex flex-wrap gap-3 pt-1">
+
+            {/* Real La Liga Crests Strip */}
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              {[
+                { slug: "real-madrid", short: "RMA" },
+                { slug: "fc-barcelona", short: "FCB" },
+                { slug: "atletico-madrid", short: "ATM" },
+                { slug: "athletic-club", short: "ATH" },
+                { slug: "real-betis", short: "BET" },
+                { slug: "sevilla", short: "SEV" },
+                { slug: "villarreal", short: "VIL" },
+                { slug: "real-sociedad", short: "RSO" },
+              ].map((c) => (
+                <div
+                  key={c.slug}
+                  className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--bg-subtle)]/90 p-1.5 ring-1 ring-[var(--border-color)] transition hover:scale-110"
+                >
+                  <TeamCrest
+                    slug={c.slug}
+                    shortName={c.short}
+                    primaryColor="#1E293B"
+                    secondaryColor="#FFFFFF"
+                    size={28}
+                  />
+                </div>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap gap-3 pt-2">
               <a
                 href="#matchday-section"
                 className="btn-primary rounded-xl px-5 py-2.5 text-sm font-bold shadow-md shadow-[#FF4B44]/25"
@@ -568,7 +617,7 @@ export function PredictionsDashboard({
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 sm:min-w-[280px]">
+          <div className="grid grid-cols-2 gap-3 sm:min-w-[290px]">
             {[
               { label: t.stats.matchdays, val: "38" },
               { label: t.stats.teams, val: "20" },
@@ -577,10 +626,10 @@ export function PredictionsDashboard({
             ].map((s) => (
               <div
                 key={s.label}
-                className="rounded-2xl bg-[var(--bg-subtle)] p-3.5 text-center"
+                className="rounded-2xl border border-[var(--border-color)]/70 bg-[var(--bg-subtle)]/80 p-4 text-center backdrop-blur-sm"
               >
                 <p className="text-2xl font-black tabular-nums text-[#FF4B44]">{s.val}</p>
-                <p className="text-[11px] font-semibold text-muted">{s.label}</p>
+                <p className="mt-0.5 text-[11px] font-semibold text-muted">{s.label}</p>
               </div>
             ))}
           </div>

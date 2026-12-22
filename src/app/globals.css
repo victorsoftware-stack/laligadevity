@@ -3,31 +3,31 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg-page: #f5f7fa;
+  --bg-page: #f2f5f9;
   --bg-card: #ffffff;
-  --bg-subtle: #edf1f7;
-  --text-primary: #0b0f17;
+  --bg-subtle: #eaf0f7;
+  --text-primary: #0a0f1c;
   --text-secondary: #475569;
-  --border-color: #e2e8f0;
+  --border-color: #dce4f0;
   --accent-coral: #ff4b44;
   --accent-coral-hover: #e63932;
   --accent-pitch: #10b981;
   --accent-gold: #f59e0b;
-  --pitch-line: rgba(11, 15, 23, 0.045);
+  --pitch-line: rgba(10, 15, 28, 0.04);
 }
 
 .dark {
-  --bg-page: #0b0f17;
-  --bg-card: #121826;
-  --bg-subtle: #1a2234;
+  --bg-page: #070b14;
+  --bg-card: #0f1626;
+  --bg-subtle: #172035;
   --text-primary: #f8fafc;
   --text-secondary: #94a3b8;
-  --border-color: #243049;
+  --border-color: #1f2d47;
   --accent-coral: #ff564f;
   --accent-coral-hover: #ff3e36;
   --accent-pitch: #10b981;
   --accent-gold: #fbbf24;
-  --pitch-line: rgba(255, 255, 255, 0.04);
+  --pitch-line: rgba(255, 255, 255, 0.035);
 }
 
 html,
@@ -38,19 +38,26 @@ body {
   overflow-x: hidden;
 }
 
-/* Subtle tactical soccer pitch & scoreboard grid background */
+/* Stadium floodlights + tactical soccer pitch grid backdrop */
 .pitch-backdrop {
   background-image:
-    radial-gradient(circle at 18% 12%, rgba(255, 75, 68, 0.08), transparent 42%),
-    radial-gradient(circle at 82% 8%, rgba(16, 185, 129, 0.07), transparent 38%),
+    radial-gradient(ellipse 65% 40% at 15% 0%, rgba(255, 75, 68, 0.13), transparent 60%),
+    radial-gradient(ellipse 55% 35% at 85% 0%, rgba(16, 185, 129, 0.10), transparent 55%),
+    radial-gradient(circle at 50% 45%, rgba(245, 158, 11, 0.04), transparent 50%),
     linear-gradient(to right, var(--pitch-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--pitch-line) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+  background-size: 100% 100%, 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+  background-attachment: fixed;
 }
 
 .card-surface {
   background-color: var(--bg-card);
   border: 1px solid var(--border-color);
+  box-shadow: 0 4px 20px -4px rgba(10, 15, 28, 0.06);
+}
+
+.dark .card-surface {
+  box-shadow: 0 8px 28px -6px rgba(0, 0, 0, 0.45);
 }
 
 .subtle-surface {
@@ -62,13 +69,14 @@ body {
 }
 
 .btn-primary {
-  background-color: var(--accent-coral);
+  background: linear-gradient(135deg, #ff4b44 0%, #e12d39 100%);
   color: #ffffff;
-  transition: background-color 0.15s ease, transform 0.1s ease;
+  transition: filter 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
 }
 
 .btn-primary:hover:not(:disabled) {
-  background-color: var(--accent-coral-hover);
+  filter: brightness(1.06);
+  box-shadow: 0 6px 18px -4px rgba(255, 75, 68, 0.45);
 }
 
 .btn-primary:active:not(:disabled) {

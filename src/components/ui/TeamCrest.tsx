@@ -1,18 +1,40 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 
 export function TeamCrest({
+  slug,
+  name,
   shortName,
   primaryColor,
   secondaryColor,
-  size = 36,
+  size = 40,
 }: {
+  slug?: string;
+  name?: string;
   shortName: string;
   primaryColor: string;
   secondaryColor: string;
   size?: number;
 }) {
+  const [imgError, setImgError] = useState(false);
+
+  if (slug && !imgError) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={`/crests/${slug}.png`}
+        alt={name ?? shortName}
+        width={size}
+        height={size}
+        loading="lazy"
+        onError={() => setImgError(true)}
+        style={{ width: size, height: size }}
+        className="shrink-0 object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.22)] transition-transform duration-200 group-hover:scale-105"
+      />
+    );
+  }
+
   const textColor =
     secondaryColor.toUpperCase() === "#FFFFFF" ||
     secondaryColor.toUpperCase() === "#F8FAFC" ||
@@ -36,10 +58,6 @@ export function TeamCrest({
         stroke={secondaryColor}
         strokeWidth="2.5"
       />
-      <path
-        d="M20 6L32 10.2V21.2C32 28.8 26.8 34.4 20 37.3"
-        fill="rgba(255,255,255,0.08)"
-      />
       <text
         x="20"
         y="25.5"
@@ -48,7 +66,6 @@ export function TeamCrest({
         fontWeight="800"
         fontFamily="system-ui, sans-serif"
         fill={textColor}
-        letterSpacing="-0.3"
       >
         {shortName.slice(0, 3)}
       </text>
